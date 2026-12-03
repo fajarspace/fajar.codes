@@ -2,11 +2,23 @@ import { useState } from "react";
 import { useQuery } from "@/hooks/useQuery";
 import { useSeo } from "@/hooks/useSeo";
 import { listPhotos } from "@/services";
+import type { GalleryPhoto } from "@/types/content";
+import { formatDate } from "@/utils/format";
 import { Container } from "@/components/common/Container";
-import { Skeleton } from "@/components/common/Skeleton";
 import { EmptyState, ErrorState } from "@/components/common/States";
-import { PhotoGrid } from "@/components/common/PhotoGrid";
+import { PhotoGrid, PhotoGridSkeleton } from "@/components/common/PhotoGrid";
 import { Lightbox } from "@/components/common/Lightbox";
+
+/** "12 Jul 2023 – 30 Aug 2026", or a single date when every photo is from the same day. */
+function dateRange(photos: GalleryPhoto[]): string | null {
+  const dates = photos.flatMap((p) => (p.takenAt ? [p.takenAt] : [])).sort();
+  const first = dates[0];
+  const last = dates.at(-1);
+  if (!first || !last) return null;
+  return first === last
+    ? formatDate(first)
+    : `${formatDate(first)} – ${formatDate(last)}`;
+}
 
 export default function PhotosPage() {
   useSeo({
@@ -24,35 +36,22 @@ export default function PhotosPage() {
       <Container
         as="section"
         id="photos-index"
-        className="pb-12 pt-14 sm:pt-20"
+        className="pb-10 pt-14 text-center sm:pt-20"
       >
         <p className="label-caps">Photos</p>
-        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl">
+        <h1 className="mt-8 font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
           Only for a <mark>moment</mark>
         </h1>
+        <p className="tabular mt-8 min-h-6 text-sm text-fg-muted">
+          {photos.data ? dateRange(photos.data) : null}
+        </p>
       </Container>
 
       <Container as="section" className="pb-8">
         {photos.status === "error" ? (
           <ErrorState error={photos.error} onRetry={photos.refetch} />
         ) : photos.isLoading ? (
-          <div
-            className="columns-1 gap-6 sm:columns-2 lg:columns-3"
-            aria-busy="true"
-          >
-            {["4 / 5", "16 / 10", "1 / 1", "16 / 11", "4 / 5", "16 / 10"].map(
-              (ratio, i) => (
-                <div key={i} className="mb-8 break-inside-avoid">
-                  <Skeleton className="w-full" />
-                  <div
-                    className="skeleton w-full"
-                    style={{ aspectRatio: ratio }}
-                  />
-                  <Skeleton className="mt-2 h-3 w-1/2" />
-                </div>
-              ),
-            )}
-          </div>
+          <PhotoGridSkeleton />
         ) : photos.data && photos.data.length > 0 ? (
           <>
             <PhotoGrid photos={photos.data} onOpen={setOpen} />
