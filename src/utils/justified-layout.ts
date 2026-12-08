@@ -28,9 +28,13 @@ const RAGGED_LAST_ROW_COST = 0.3
 /** Rows shorter than this × target are never worth considering. */
 const MIN_ROW_SHRINK = 0.25
 
-/** 0 at the target height; a row twice as tall is as bad as one half as tall. */
+/** Rows shorter than the target cost this much more than equally taller ones, so rows lean towards fewer, bigger photos. */
+const SHORT_ROW_PENALTY = 2
+
+/** 0 at the target height, growing with the ratio between the two. */
 function rowCost(height: number, targetHeight: number): number {
-  return Math.log(height / targetHeight) ** 2
+  const deviation = Math.log(height / targetHeight)
+  return deviation ** 2 * (deviation < 0 ? SHORT_ROW_PENALTY : 1)
 }
 
 /**

@@ -8,9 +8,9 @@ const GAP = 4
 const FALLBACK_RATIO = 4 / 5
 const SKELETON_RATIOS = [3 / 4, 4 / 3, 4 / 3, 4 / 3, 4 / 3, 4 / 3, 4 / 3, 3 / 4, 4 / 3, 4 / 3]
 
-/** Rows of roughly 320px on a desktop, 180px on a phone. */
+/** Rows of roughly 355px on a desktop, 180px on a phone: big enough that a desktop wall wraps into rows instead of one long strip. */
 function targetRowHeight(width: number): number {
-  return Math.min(320, Math.max(180, width * 0.22))
+  return Math.min(400, Math.max(180, width * 0.3))
 }
 
 function useJustifiedLayout(ratios: number[]) {
