@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
@@ -35,6 +35,7 @@ interface RevealTextProps {
   /** Delay between words (seconds). */
   stagger?: number
   as?: 'h1' | 'h2' | 'p'
+  style?: CSSProperties
 }
 
 interface Segment {
@@ -54,7 +55,7 @@ function parseSegments(line: string): Segment[] {
  * Word-by-word rise-in for headlines. Words wrap naturally at every viewport width;
  * ` / ` markers force a line break on larger screens, `==like this==` wraps words in a <mark>.
  */
-export function RevealLines({ text, className, stagger = 0.035, as = 'p' }: RevealTextProps) {
+export function RevealLines({ text, className, style, stagger = 0.035, as = 'p' }: RevealTextProps) {
   const reduced = useReducedMotion()
   const Tag = as
   const lines = text.split(' / ')
@@ -64,7 +65,7 @@ export function RevealLines({ text, className, stagger = 0.035, as = 'p' }: Reve
     const delay = wordIndex++ * stagger
     return (
       <span key={key}>
-        <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.22em] indent-0 align-bottom">
           <motion.span
             className="inline-block"
             initial={reduced ? false : { y: '110%', opacity: 0 }}
@@ -79,7 +80,7 @@ export function RevealLines({ text, className, stagger = 0.035, as = 'p' }: Reve
   }
 
   return (
-    <Tag className={className}>
+    <Tag className={className} style={style}>
       {lines.map((line, lineIndex) => (
         <span key={lineIndex} className="sm:block">
           {parseSegments(line).map((segment, segmentIndex) => {

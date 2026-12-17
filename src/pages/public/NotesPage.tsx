@@ -71,10 +71,9 @@ export default function NotesPage() {
 
   return (
     <>
-      <Container as="section" id="notes-index" className="pb-16 pt-14 sm:pt-20">
-        <p className="label-caps">Notes</p>
-        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-          Written down so I <mark>stop re-learning it</mark>.
+      <Container as="section" id="notes-index" className="pb-12 pt-14 sm:pt-20">
+        <h1 className="type-title max-w-3xl">
+          Written down so I stop re-learning it.
         </h1>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-fg-muted">
           <RandomNoteButton

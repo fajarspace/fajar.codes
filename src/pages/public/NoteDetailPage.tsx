@@ -95,20 +95,18 @@ export default function NoteDetailPage() {
       <article ref={articleRef}>
         <Container as="header" id="note-top" className="pb-10 pt-14 sm:pt-20">
           <div className="mx-auto max-w-2xl">
-            <p className="label-caps">
+            <p className="meta-label">
               <Link to="/notes" className="hover:text-fg">
                 Notes
               </Link>
             </p>
-            <h1 className="mt-6 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">{n.title}</h1>
+            <h1 className="mt-5 font-display text-4xl leading-[1.06] sm:text-5xl">{n.title}</h1>
             <p className="mt-5 text-lg text-fg-muted">{n.excerpt}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs text-fg-muted">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-fg-muted">
               <time dateTime={n.publishedAt ?? undefined} className="tabular">
                 {formatDate(n.publishedAt)}
               </time>
-              <span>·</span>
               <span>{n.readingTime} min read</span>
-              {n.tags.length > 0 ? <span>·</span> : null}
               {n.tags.map((tag) => (
                 <Link key={tag.id} to={`/notes?tag=${tag.slug}`} className="hover:text-fg">
                   #{tag.slug}
@@ -124,7 +122,7 @@ export default function NoteDetailPage() {
         {n.coverUrl ? (
           <Container className="pb-10">
             <div className="mx-auto max-w-2xl">
-              <SmartImage src={n.coverUrl} alt="" ratio="auto" priority wrapperClassName="mx-auto max-w-xl" />
+              <SmartImage src={n.coverUrl} alt="" ratio="auto" priority wrapperClassName="mx-auto max-w-xl rounded-[1.25rem]" />
             </div>
           </Container>
         ) : null}
@@ -138,7 +136,7 @@ export default function NoteDetailPage() {
             </aside>
             <Markdown content={n.content} />
 
-            <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs text-fg-muted">
+            <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-fg-muted">
               <span>
                 Last updated <time dateTime={n.updatedAt}>{formatDate(n.updatedAt)}</time>
               </span>

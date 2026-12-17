@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { navigation, site } from '@/constants/site'
+import { navigation } from '@/constants/site'
 import { useCommandPalette } from '@/hooks/useCommandPalette'
+import { useQuery } from '@/hooks/useQuery'
+import { getPublicProfile } from '@/services'
 import { cn } from '@/utils/cn'
 import { LocalClock } from '@/components/common/LocalClock'
 import { Wordmark } from '@/components/common/Wordmark'
@@ -69,7 +71,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   to={item.href}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    cn('flex items-center gap-3 py-2 font-serif text-5xl leading-none', isActive ? 'text-fg' : 'text-fg-muted')
+                    cn('flex items-center gap-3 py-2 font-display text-5xl leading-none', isActive ? 'text-fg' : 'text-fg-muted')
                   }
                 >
                   {({ isActive }) => (
@@ -94,11 +96,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           </nav>
 
           <div className="container-editorial flex items-center justify-between border-t border-line py-4 text-2xs text-fg-muted">
-            <span>{site.location}</span>
+            <OwnerLocation />
             <LocalClock withSeconds={false} />
           </div>
         </motion.div>
       ) : null}
     </AnimatePresence>
   )
+}
+
+/** Rendered only while the menu is open, so the profile is fetched only when it is needed. */
+function OwnerLocation() {
+  const profile = useQuery('profile', getPublicProfile)
+  return <span>{profile.data?.location ?? ''}</span>
 }

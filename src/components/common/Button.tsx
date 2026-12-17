@@ -6,7 +6,7 @@ type Variant = 'primary' | 'outline' | 'ghost' | 'accent'
 type Size = 'sm' | 'md'
 
 const base =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 select-none'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 select-none'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-fg text-bg hover:bg-fg/85',
@@ -16,8 +16,8 @@ const variants: Record<Variant, string> = {
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-sm',
+  sm: 'h-8 px-3.5 text-xs',
+  md: 'h-10 px-5 text-sm',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

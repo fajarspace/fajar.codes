@@ -114,7 +114,7 @@ function NowItems() {
         <ul className="divide-y divide-line border-y border-line">
           {items.data.map((item) => (
             <li key={item.id} className="grid gap-3 py-4 sm:grid-cols-[7rem_1fr_auto] sm:items-start">
-              <p className="label-caps pt-1">{labels.nowType[item.type]}</p>
+              <p className="meta-label pt-1">{labels.nowType[item.type]}</p>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-3 text-sm font-medium">
                   {item.title}

@@ -141,7 +141,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="w-full max-w-xl border border-line bg-bg"
+      className="w-full max-w-xl overflow-hidden rounded-[1.25rem] border border-line bg-bg"
       initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduced ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
@@ -150,7 +150,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       onKeyDown={onKeyDown}
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
-        <span className="label-caps">Go to</span>
+        <span className="meta-label">Go to</span>
         <input
           ref={inputRef}
           value={query}

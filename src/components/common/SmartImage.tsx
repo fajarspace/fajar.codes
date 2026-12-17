@@ -25,12 +25,12 @@ export function SmartImage({ src, alt, ratio = '16 / 10', priority = false, clas
 
   return (
     <div
-      className={cn('relative overflow-hidden border border-line bg-bg-elevated', wrapperClassName)}
+      className={cn('relative overflow-hidden bg-bg-elevated', wrapperClassName)}
       style={natural ? undefined : { aspectRatio: ratio === 'auto' ? '16 / 10' : ratio }}
     >
       {showFallback ? (
         <div className="absolute inset-0 flex items-end p-4">
-          <span className="label-caps">No image</span>
+          <span className="meta-label">No image</span>
         </div>
       ) : (
         <img

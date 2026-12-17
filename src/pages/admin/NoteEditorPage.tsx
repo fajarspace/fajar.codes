@@ -216,8 +216,8 @@ function NotePreview({ values, readingTime }: { values: NoteFormValues; readingT
   return (
     <article className="border border-line p-6 sm:p-10">
       <div className="mx-auto max-w-2xl">
-        <p className="label-caps tabular">Preview — Notes</p>
-        <h1 className="mt-6 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">{values.title || 'Untitled note'}</h1>
+        <p className="meta-label tabular">Preview — Notes</p>
+        <h1 className="mt-6 font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">{values.title || 'Untitled note'}</h1>
         <p className="mt-5 text-lg text-fg-muted">{values.excerpt}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs text-fg-muted">
           <span className="tabular">{values.publishedAt ? formatDate(values.publishedAt) : formatDate(new Date().toISOString())}</span>

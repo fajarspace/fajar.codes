@@ -8,13 +8,12 @@ export const site = {
     "Just Tech Spelunking... and occasionally breaking things along the way.",
   description:
     "A personal workspace on the web — projects, notes, experiments and whatever Fajar is currently building, learning or thinking about.",
-  location: "West Java, Indonesia",
   timezoneLabel: "WIB · UTC+7",
   locale: "en",
   ogImage: "/og.png",
   author: {
+    /** Fallback author name for structured data on notes and projects. */
     name: "Fajar Nugroho",
-    email: "halo@fajar.codes",
   },
   socials: [
     {
@@ -31,11 +30,6 @@ export const site = {
       label: "LinkedIn",
       handle: "in/fajaragngn",
       href: "https://www.linkedin.com/in/fajaragngn",
-    },
-    {
-      label: "Email",
-      handle: "halo@fajar.codes",
-      href: "mailto:halo@fajar.codes",
     },
   ],
 } as const;

@@ -6,12 +6,12 @@ interface WordmarkProps {
   suffix?: string;
 }
 
-/** Typographic wordmark: serif "fajar.codes", italic "codes", period set in the accent colour. */
+/** Typographic wordmark: "fajar" in Google Sans, ".codes" in joined-up script. */
 export function Wordmark({ className, suffix }: WordmarkProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-baseline gap-2 font-serif text-[1.375rem] leading-none",
+        "inline-flex items-baseline gap-2 font-display text-[1.3rem] leading-none",
         className,
       )}
     >
@@ -21,7 +21,7 @@ export function Wordmark({ className, suffix }: WordmarkProps) {
           .
         </span> */}
         {/* <span className="sr-only">.</span> */}
-        <span className="italic font-bold">.codes</span>
+        <span className="font-script text-[1.2em] font-bold tracking-normal">.codes</span>
       </span>
       {suffix ? (
         <span className="font-sans text-xs text-fg-muted">{suffix}</span>

@@ -84,7 +84,12 @@ export default function ProfileAdminPage() {
               <Input id="username" {...register('username')} />
             </Field>
           </div>
-          <Field label="Headline" htmlFor="headline" error={formState.errors.headline?.message}>
+          <Field
+            label="Headline"
+            htmlFor="headline"
+            hint="Shown large at the top of the home page. Put “ / ” between words to start a new line."
+            error={formState.errors.headline?.message}
+          >
             <Input id="headline" {...register('headline')} />
           </Field>
           <Field label="Bio" htmlFor="bio" error={formState.errors.bio?.message}>

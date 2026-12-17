@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { useQuery } from '@/hooks/useQuery'
 import { useSeo } from '@/hooks/useSeo'
@@ -76,29 +76,37 @@ export default function ProjectDetailPage() {
     <>
       <article>
         <Container as="header" id="project-top" className="pb-10 pt-14 sm:pt-20">
-          <p className="label-caps">Work / {labels.category[p.category]}</p>
-          <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl">{p.title}</h1>
+          <p className="meta-label">
+            <Link to="/work" className="hover:text-fg">
+              Work
+            </Link>
+            <span className="mx-2 text-line" aria-hidden>
+              /
+            </span>
+            {labels.category[p.category]}
+          </p>
+          <h1 className="type-title mt-5 max-w-4xl">{p.title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-fg-muted">{p.shortDescription}</p>
 
           <dl className="mt-10 grid gap-x-8 gap-y-6 border-t border-line pt-6 text-sm sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <dt className="label-caps">Year</dt>
+              <dt className="meta-label">Year</dt>
               <dd className="mt-2 tabular">{p.year}</dd>
             </div>
             <div>
-              <dt className="label-caps">Role</dt>
+              <dt className="meta-label">Role</dt>
               <dd className="mt-2">{p.role ?? '—'}</dd>
             </div>
             <div>
-              <dt className="label-caps">Status</dt>
+              <dt className="meta-label">Status</dt>
               <dd className="mt-2">{labels.projectStatus[p.status]}</dd>
             </div>
             <div className="sm:col-span-2 lg:col-span-1">
-              <dt className="label-caps">Stack</dt>
+              <dt className="meta-label">Stack</dt>
               <dd className="mt-2">{p.techStack.join(', ')}</dd>
             </div>
             <div>
-              <dt className="label-caps">Links</dt>
+              <dt className="meta-label">Links</dt>
               <dd className="mt-2 flex flex-col gap-1">
                 {p.liveUrl ? (
                   <a href={p.liveUrl} target="_blank" rel="noreferrer noopener" className="link-underline inline-flex items-center gap-1">
@@ -118,7 +126,7 @@ export default function ProjectDetailPage() {
 
         {p.coverUrl ? (
           <Container className="pb-16">
-            <SmartImage src={p.coverUrl} alt={`${p.title} cover`} ratio="auto" priority />
+            <SmartImage src={p.coverUrl} alt={`${p.title} cover`} ratio="auto" priority wrapperClassName="rounded-[1.5rem]" />
           </Container>
         ) : null}
 
@@ -140,9 +148,7 @@ export default function ProjectDetailPage() {
 
         {p.images.length > 0 ? (
           <Container as="section" className="pb-20" aria-label="Gallery">
-            <div className="mb-8 border-t border-line pt-4">
-              <p className="label-caps">Gallery</p>
-            </div>
+            <h2 className="type-heading mb-8">Gallery</h2>
             <ProjectGallery images={p.images} />
           </Container>
         ) : null}

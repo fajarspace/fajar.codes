@@ -257,24 +257,24 @@ function ProjectPreview({ values }: { values: ProjectFormValues }) {
   const stack = splitList(values.techStack)
   return (
     <article className="border border-line p-6 sm:p-10">
-      <p className="label-caps tabular">Preview — {labels.category[values.category]}</p>
-      <h1 className="mt-6 font-serif text-4xl leading-[1.02] tracking-tight sm:text-6xl">{values.title || 'Untitled project'}</h1>
+      <p className="meta-label tabular">Preview — {labels.category[values.category]}</p>
+      <h1 className="mt-6 font-display text-4xl leading-[1.02] tracking-tight sm:text-6xl">{values.title || 'Untitled project'}</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted">{values.shortDescription}</p>
       <dl className="mt-8 grid gap-6 border-t border-line pt-6 text-sm sm:grid-cols-4">
         <div>
-          <dt className="label-caps">Year</dt>
+          <dt className="meta-label">Year</dt>
           <dd className="mt-2 tabular">{values.year}</dd>
         </div>
         <div>
-          <dt className="label-caps">Role</dt>
+          <dt className="meta-label">Role</dt>
           <dd className="mt-2">{values.role || '—'}</dd>
         </div>
         <div>
-          <dt className="label-caps">Status</dt>
+          <dt className="meta-label">Status</dt>
           <dd className="mt-2">{labels.projectStatus[values.status]}</dd>
         </div>
         <div>
-          <dt className="label-caps">Stack</dt>
+          <dt className="meta-label">Stack</dt>
           <dd className="mt-2">{stack.join(', ') || '—'}</dd>
         </div>
       </dl>

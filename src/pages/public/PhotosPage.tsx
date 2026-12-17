@@ -38,11 +38,8 @@ export default function PhotosPage() {
         id="photos-index"
         className="pb-10 pt-14 text-center sm:pt-20"
       >
-        <p className="label-caps">Photos</p>
-        <h1 className="mt-8 font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-          Only for a <mark>moment</mark>
-        </h1>
-        <p className="tabular mt-8 min-h-6 text-sm text-fg-muted">
+        <h1 className="type-title">Only for a moment</h1>
+        <p className="tabular mt-5 min-h-6 text-sm text-fg-muted">
           {photos.data ? dateRange(photos.data) : null}
         </p>
       </Container>

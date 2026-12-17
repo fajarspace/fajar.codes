@@ -23,8 +23,8 @@ export default function DashboardPage() {
 
   const stat = (label: string, value: number | undefined, sub?: string) => (
     <div className="border-t border-line pt-3">
-      <p className="label-caps">{label}</p>
-      {counts.isLoading ? <Skeleton className="mt-2 h-9 w-12" /> : <p className="mt-1 font-serif text-4xl tabular">{value ?? 0}</p>}
+      <p className="meta-label">{label}</p>
+      {counts.isLoading ? <Skeleton className="mt-2 h-9 w-12" /> : <p className="mt-1 font-display text-4xl tabular">{value ?? 0}</p>}
       {sub ? <p className="mt-1 text-xs text-fg-muted">{sub}</p> : null}
     </div>
   )

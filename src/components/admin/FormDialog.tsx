@@ -34,7 +34,7 @@ export function FormDialog({ open, title, onClose, children }: FormDialogProps) 
       {open ? (
         <div className="max-h-[85vh] overflow-y-auto p-6">
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="font-serif text-2xl">{title}</h2>
+            <h2 className="font-display text-2xl">{title}</h2>
             <button type="button" onClick={onClose} className="-mr-1 p-1 text-fg-muted hover:text-fg" aria-label="Close">
               <X className="size-4" />
             </button>

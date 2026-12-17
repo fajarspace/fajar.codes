@@ -74,11 +74,9 @@ export default function WorkPage() {
 
   return (
     <>
-      <Container as="section" id="work-index" className="pb-16 pt-14 sm:pt-20">
-        <p className="label-caps">Work</p>
-        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-          Things I have built, in the order I would{" "}
-          <mark>show them to you</mark>.
+      <Container as="section" id="work-index" className="pb-12 pt-14 sm:pt-20">
+        <h1 className="type-title max-w-4xl">
+          Things I have built, in the order I would show them to you.
         </h1>
       </Container>
 

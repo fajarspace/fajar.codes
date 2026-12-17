@@ -10,7 +10,7 @@ export function TableOfContents({ headings, className }: { headings: Heading[]; 
 
   return (
     <nav aria-label="Table of contents" className={cn('text-sm', className)}>
-      <p className="label-caps mb-3">On this page</p>
+      <p className="meta-label mb-3">On this page</p>
       <ol className="space-y-1.5 border-l border-line">
         {headings.map((h) => {
           const isActive = h.id === active

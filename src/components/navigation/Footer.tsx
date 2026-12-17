@@ -1,25 +1,30 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { navigation, site } from "@/constants/site";
+import { useQuery } from "@/hooks/useQuery";
+import { getPublicProfile } from "@/services";
 import { LocalClock } from "@/components/common/LocalClock";
 import { RandomNoteButton } from "@/components/notes/RandomNoteButton";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const profile = useQuery("profile", getPublicProfile);
+  const email = profile.data?.email;
+  const links = [
+    ...site.socials,
+    ...(email ? [{ label: "Email", handle: email, href: `mailto:${email}` }] : []),
+  ];
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-20 border-t border-line">
       <div className="container-editorial grid gap-10 py-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-serif text-2xl leading-snug">
+          <p className="font-display text-2xl leading-tight">
             Made with love, mostly at night, <em>with too much coffee..</em>
           </p>
-          {/* <p className="mt-4 text-xs text-fg-muted">
-            {site.location} · {site.timezoneLabel}
-          </p> */}
         </div>
 
         <div className="md:col-span-3">
-          <p className="label-caps mb-3">Pages</p>
+          <p className="meta-label mb-3">Pages</p>
           <ul className="space-y-1.5 text-sm">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -35,9 +40,9 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <p className="label-caps mb-3">Elsewhere</p>
+          <p className="meta-label mb-3">Elsewhere</p>
           <ul className="space-y-1.5 text-sm">
-            {site.socials.map((s) => (
+            {links.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}

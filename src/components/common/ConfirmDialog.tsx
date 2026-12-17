@@ -45,7 +45,7 @@ export function ConfirmDialog({
       className="m-auto w-[calc(100%-2rem)] max-w-md border border-line bg-bg p-0 text-fg backdrop:bg-fg/40"
     >
       <div className="p-6">
-        <h2 className="font-serif text-2xl">{title}</h2>
+        <h2 className="font-display text-2xl">{title}</h2>
         {description ? <p className="mt-2 text-sm text-fg-muted">{description}</p> : null}
         <div className="mt-6 flex justify-end gap-2">
           <Button variant="ghost" size="sm" onClick={onCancel} disabled={loading}>

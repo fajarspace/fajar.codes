@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, RefreshCw } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { site } from "@/constants/site";
 import { facts } from "@/constants/facts";
 import { useQuery } from "@/hooks/useQuery";
@@ -20,97 +20,90 @@ import { EmptyState, ErrorState } from "@/components/common/States";
 import { SmartImage } from "@/components/common/SmartImage";
 import { NoteList } from "@/components/notes/NoteList";
 
-export default function HomePage() {
-  useSeo({
-    description: site.description,
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.author.name,
-      url: site.url,
-      email: site.author.email,
-      jobTitle: "Software engineer",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "West Java",
-        addressCountry: "ID",
-      },
-      sameAs: site.socials
-        .filter((s) => !s.href.startsWith("mailto:"))
-        .map((s) => s.href),
-    },
-  });
+/**
+ * The masthead is set as large as the headline allows: short ones fill the width,
+ * longer ones step down so they still break into a few lines without a word overflowing.
+ */
+function mastheadSize(headline: string): string {
+  const words = headline
+    .replaceAll("==", "")
+    .split(/\s+/)
+    .filter((word) => word && word !== "/");
+  const length = words.join(" ").length;
+  const longest = Math.max(0, ...words.map((word) => word.length));
+  if (length <= 20 && longest <= 11) return "clamp(3rem, 16vw, 13rem)";
+  if (length <= 48 && longest <= 14) return "clamp(2.75rem, 9.5vw, 8rem)";
+  return "clamp(2.25rem, 6vw, 5.5rem)";
+}
 
+function absoluteUrl(url: string): string {
+  return url.startsWith("/") ? `${site.url}${url}` : url;
+}
+
+export default function HomePage() {
   const profile = useQuery("profile", getPublicProfile);
   const now = useQuery("now:active", () => listNowItems({ activeOnly: true }));
   const notes = useQuery("notes:latest", () => listNotes({ limit: 6 }));
+  const owner = profile.data;
+
+  useSeo({
+    description: site.description,
+    jsonLd: owner
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: owner.fullName,
+          url: site.url,
+          ...(owner.email ? { email: owner.email } : {}),
+          ...(owner.bio ? { description: owner.bio } : {}),
+          ...(owner.avatarUrl ? { image: absoluteUrl(owner.avatarUrl) } : {}),
+          ...(owner.location
+            ? { homeLocation: { "@type": "Place", name: owner.location } }
+            : {}),
+          sameAs: site.socials.map((s) => s.href),
+        }
+      : undefined,
+  });
 
   return (
     <>
       {/* 01 — Hero */}
+      {/* The one loud moment: the masthead descends a step, like the way into a cave. */}
+      {/* Everything here comes from the profile (admin → Profile). */}
       <section
         id="index"
-        className="container-editorial grid gap-10 pb-16 pt-14 sm:pt-20 md:grid-cols-12 md:items-center lg:pt-20"
+        className="container-editorial pb-14 pt-12 sm:pb-16 sm:pt-16 lg:pt-20"
       >
-        <RevealLines
-          as="h1"
-          text="Tech Spelunking."
-          className="font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl md:col-span-8 lg:text-7xl"
-        />
-        <Reveal
-          delay={0.2}
-          className="size-40 sm:size-48 md:col-span-4 md:ml-auto lg:size-56"
-        >
-          <SmartImage
-            src={profile.data?.avatarUrl ?? "/images/avatar.svg"}
-            alt={
-              profile.data ? `Portrait of ${profile.data.fullName}` : "Portrait"
-            }
-            ratio="1 / 1"
-            wrapperClassName="rounded-full"
-            priority
-          />
-        </Reveal>
+        {profile.isLoading ? (
+          <HeroSkeleton />
+        ) : (
+          <>
+            <Masthead
+              headline={owner?.headline?.trim() || owner?.fullName || site.name}
+            />
+            {owner ? <Byline profile={owner} /> : null}
+          </>
+        )}
       </section>
 
-      {/* 02 — Now */}
-      <Container as="section" id="now" className="pb-20">
-        <SectionHeading
-          label="Now"
-          aside={<span>Updated when things change</span>}
-        />
-        {now.status === "error" ? (
-          <ErrorState error={now.error} onRetry={now.refetch} />
-        ) : now.isLoading ? (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="space-y-3">
-                <Skeleton className="h-3 w-16" />
-                <Skeleton className="h-5 w-3/4" />
-                <SkeletonText lines={2} />
-              </div>
-            ))}
-          </div>
-        ) : now.data && now.data.length > 0 ? (
-          <NowGrid items={now.data} />
-        ) : (
-          <EmptyState
-            title="Nothing on the desk right now."
-            description="Which probably means something is being built quietly."
+      {/* 02 — Now: only when there is something on the desk. */}
+      {now.data && now.data.length > 0 ? (
+        <Container as="section" id="now" className="pb-12 sm:pb-14">
+          <SectionHeading
+            label="Now"
+            aside={<span>Updated when things change</span>}
           />
-        )}
-      </Container>
+          <NowGrid items={now.data} />
+        </Container>
+      ) : null}
 
       {/* 03 — Notes */}
-      <Container as="section" id="notes" className="pb-20">
+      <Container as="section" id="notes" className="pb-12 sm:pb-14">
         <SectionHeading
           label="Latest notes"
           aside={
-            <Link
-              to="/notes"
-              className="link-underline inline-flex items-center gap-1"
-            >
-              All notes <ArrowRight className="size-3" />
+            <Link to="/notes" className="link-underline">
+              All notes
             </Link>
           }
         />
@@ -129,30 +122,87 @@ export default function HomePage() {
       </Container>
 
       {/* 04 — Facts */}
-      <Container as="section" id="facts" className="pb-20">
+      <Container as="section" id="facts" className="pb-12 sm:pb-14">
         <SectionHeading label="Random thoughts" />
         <RandomFacts />
       </Container>
 
-      {/* 05 — Contact */}
-      <Container as="section" id="contact" className="pb-8">
-        <SectionHeading label="Contact" />
-        <ContactBlock profile={profile.data} />
-      </Container>
+      {/* 05 — Contact: only when the profile has a public email. */}
+      {owner?.email ? (
+        <Container as="section" id="contact" className="pb-8">
+          <ContactBlock email={owner.email} />
+        </Container>
+      ) : null}
     </>
   );
 }
 
 /* ------------------------------------------------------------------------ */
 
+/** The headline, descending: every line after the first steps in, whether it wraps or is split with " / ". */
+function Masthead({ headline }: { headline: string }) {
+  return (
+    <RevealLines
+      key={headline}
+      as="h1"
+      text={headline}
+      style={{ fontSize: mastheadSize(headline) }}
+      className="type-hero pl-[0.5em] -indent-[0.5em] [&>span]:block [&>span+span]:indent-0"
+    />
+  );
+}
+
+function Byline({ profile }: { profile: Profile }) {
+  return (
+    <Reveal
+      delay={0.3}
+      className="mt-10 flex max-w-3xl flex-col gap-6 sm:mt-14 sm:flex-row sm:items-center sm:gap-10"
+    >
+      {profile.avatarUrl ? (
+        <SmartImage
+          src={profile.avatarUrl}
+          alt={`Portrait of ${profile.fullName}`}
+          ratio="1 / 1"
+          wrapperClassName="size-28 shrink-0 rounded-full sm:size-40"
+          priority
+        />
+      ) : null}
+      <div className="min-w-0">
+        <p className="text-xl font-medium leading-tight">{profile.fullName}</p>
+        {profile.bio ? (
+          <p className="mt-2.5 text-lg leading-snug text-pretty text-fg-muted sm:text-xl">
+            {profile.bio}
+          </p>
+        ) : null}
+      </div>
+    </Reveal>
+  );
+}
+
+function HeroSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading">
+      <Skeleton className="h-[clamp(2.75rem,13vw,10rem)] w-3/5" />
+      <Skeleton className="ml-[6%] mt-4 h-[clamp(2.75rem,13vw,10rem)] w-4/5" />
+      <div className="mt-10 flex max-w-3xl flex-col gap-6 sm:mt-14 sm:flex-row sm:items-center sm:gap-10">
+        <Skeleton className="size-28 shrink-0 rounded-full sm:size-40" />
+        <div className="w-full space-y-4">
+          <Skeleton className="h-5 w-48" />
+          <SkeletonText lines={3} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function NowGrid({ items }: { items: NowItem[] }) {
   return (
     <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((item, i) => {
+      {items.map((item) => {
         const inner = (
           <>
-            <p className="label-caps">{labels.nowType[item.type]}</p>
-            <p className="mt-2 font-serif text-2xl leading-tight">
+            <p className="meta-label">{labels.nowType[item.type]}</p>
+            <p className="mt-1.5 font-display text-xl leading-snug sm:text-2xl">
               {item.title}
               {item.url ? (
                 <ArrowUpRight className="ml-1 inline size-4 align-baseline text-fg-muted" />
@@ -164,7 +214,7 @@ function NowGrid({ items }: { items: NowItem[] }) {
           </>
         );
         return (
-          <Reveal as="li" key={item.id} delay={i * 0.05}>
+          <li key={item.id}>
             {item.url ? (
               item.url.startsWith("/") ? (
                 <Link to={item.url} className="group block">
@@ -183,7 +233,7 @@ function NowGrid({ items }: { items: NowItem[] }) {
             ) : (
               <div>{inner}</div>
             )}
-          </Reveal>
+          </li>
         );
       })}
     </ul>
@@ -215,10 +265,10 @@ function RandomFacts() {
         {picked.map((fact) => (
           <li
             key={fact}
-            className="flex gap-4 font-serif text-xl leading-snug sm:text-2xl"
+            className="flex gap-4 text-xl leading-snug sm:text-2xl"
           >
             <span
-              className="mt-2 size-1.5 shrink-0 rounded-full bg-fg"
+              className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"
               aria-hidden
             />
             <span>{fact}</span>
@@ -236,19 +286,15 @@ function RandomFacts() {
   );
 }
 
-function ContactBlock({ profile }: { profile: Profile | undefined }) {
-  const email = profile?.email ?? site.author.email;
+function ContactBlock({ email }: { email: string }) {
   return (
-    <div className="max-w-3xl">
-      <p className="font-serif text-3xl leading-tight sm:text-5xl">
-        Have something small and useful in mind?{" "}
-        <mark>
-          <em>Write to me.</em>
-        </mark>
-      </p>
+    <div className="border-t border-line pt-8">
+      <h2 className="type-title max-w-3xl text-balance">
+        Have something small and useful in mind? Write to me.
+      </h2>
       <a
         href={`mailto:${email}`}
-        className="mt-6 inline-flex items-center gap-2 border-b border-fg pb-1 text-lg transition-colors hover:border-accent"
+        className="mt-8 inline-flex items-center gap-2 text-lg font-medium underline decoration-accent decoration-2 underline-offset-[0.3em] transition-colors hover:decoration-fg sm:text-xl"
       >
         {email}
         <ArrowUpRight className="size-4" />

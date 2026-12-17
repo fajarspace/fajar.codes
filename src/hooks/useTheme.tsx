@@ -23,7 +23,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')
-    if (meta) meta.content = theme === 'dark' ? '#111111' : '#F5F4F0'
+    if (meta) meta.content = theme === 'dark' ? '#141D25' : '#EEF0EC'
   }, [theme])
 
   // Follow the OS while the user has not chosen explicitly.

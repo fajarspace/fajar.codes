@@ -92,7 +92,7 @@ export function Comments({ identifier, title, path }: CommentsProps) {
 
   return (
     <section ref={containerRef} aria-labelledby="comments-heading" className="border-t border-line pt-6">
-      <h2 id="comments-heading" className="label-caps">
+      <h2 id="comments-heading" className="meta-label">
         Comments
       </h2>
       <div id="disqus_thread" className="mt-6 min-h-24" />

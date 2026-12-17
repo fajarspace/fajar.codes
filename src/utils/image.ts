@@ -29,7 +29,7 @@ export async function optimizeImage(file: File, options: OptimizeOptions = {}): 
   if (!context) return file
   if (format === 'image/jpeg') {
     // JPEG has no alpha: flatten onto the paper tone instead of black.
-    context.fillStyle = '#f5f4f0'
+    context.fillStyle = '#eef0ec'
     context.fillRect(0, 0, width, height)
   }
   context.drawImage(bitmap, 0, 0, width, height)

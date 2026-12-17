@@ -30,7 +30,7 @@ export function Field({ label, htmlFor, hint, error, children, className }: Fiel
 }
 
 const control =
-  'w-full border border-line bg-bg px-3 text-sm outline-none transition-colors placeholder:text-fg-muted focus:border-fg disabled:opacity-60 aria-[invalid=true]:border-fg'
+  'w-full rounded-xl border border-line bg-bg px-3.5 text-sm outline-none transition-colors placeholder:text-fg-muted focus:border-fg disabled:opacity-60 aria-[invalid=true]:border-fg'
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
   return <input ref={ref} className={cn(control, 'h-10', className)} {...rest} />

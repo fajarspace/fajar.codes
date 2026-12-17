@@ -10,8 +10,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="border-y border-line py-16 text-center">
-      <p className="font-serif text-2xl">{title}</p>
+    <div className="rounded-[1.25rem] bg-bg-elevated px-6 py-14 text-center">
+      <p className="font-display text-xl">{title}</p>
       {description ? <p className="mx-auto mt-2 max-w-md text-sm text-fg-muted">{description}</p> : null}
       {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
     </div>
@@ -26,8 +26,8 @@ interface ErrorStateProps {
 
 export function ErrorState({ error, title = 'Something went wrong', onRetry }: ErrorStateProps) {
   return (
-    <div role="alert" className="border-y border-line py-16 text-center">
-      <p className="font-serif text-2xl">{title}</p>
+    <div role="alert" className="rounded-[1.25rem] bg-bg-elevated px-6 py-14 text-center">
+      <p className="font-display text-xl">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-fg-muted">{getErrorMessage(error)}</p>
       {onRetry ? (
         <div className="mt-6 flex justify-center">

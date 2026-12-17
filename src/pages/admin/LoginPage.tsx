@@ -43,7 +43,7 @@ export default function LoginPage() {
         <Link to="/" className="inline-flex items-center gap-2" aria-label="Back to fajar.codes">
           <Wordmark />
         </Link>
-        <h1 className="mt-6 font-serif text-4xl">Sign in</h1>
+        <h1 className="mt-6 font-display text-4xl">Sign in</h1>
         <p className="mt-2 text-sm text-fg-muted">Admin only. Everything here is protected by Row Level Security, not just this form.</p>
 
         {!isSupabaseConfigured ? (

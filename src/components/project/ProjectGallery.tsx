@@ -1,6 +1,5 @@
 import type { ProjectImage } from '@/types/content'
 import { SmartImage } from '@/components/common/SmartImage'
-import { padIndex } from '@/utils/format'
 
 export function ProjectGallery({ images }: { images: ProjectImage[] }) {
   if (images.length === 0) return null
@@ -8,11 +7,8 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
     <div className="grid gap-8 sm:grid-cols-2">
       {images.map((image, i) => (
         <figure key={image.id} className={i % 3 === 0 ? 'sm:col-span-2' : undefined}>
-          <SmartImage src={image.imageUrl} alt={image.caption ?? ''} ratio="auto" />
-          <figcaption className="mt-2 flex gap-3 text-xs text-fg-muted">
-            <span className="tabular">{padIndex(i + 1)}</span>
-            <span>{image.caption}</span>
-          </figcaption>
+          <SmartImage src={image.imageUrl} alt={image.caption ?? ''} ratio="auto" wrapperClassName="rounded-[1.25rem]" />
+          {image.caption ? <figcaption className="mt-2 text-sm text-fg-muted">{image.caption}</figcaption> : null}
         </figure>
       ))}
     </div>

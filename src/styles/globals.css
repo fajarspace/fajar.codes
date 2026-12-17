@@ -3,48 +3,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Design tokens
-   Semantic colors are CSS variables so the same utility (bg-bg, text-fg, ...)
-   flips automatically when the `.dark` class is on <html>.
+   Design tokens — "tech spelunking"
+   Light is limestone at the cave mouth, dark is the cave itself; the one accent is
+   the headlamp. Semantic colors are CSS variables so the same utility (bg-bg,
+   text-fg, ...) flips automatically when the `.dark` class is on <html>.
 --------------------------------------------------------------------------- */
 :root {
-  --bg: #f5f4f0;
-  --bg-elevated: #eeede8;
-  --fg: #181818;
-  --fg-muted: #737373;
-  --line: #d8d6d0;
-  --accent: #e8ff47;
-  --accent-fg: #181818;
-  --selection: #e8ff47;
+  --bg: #eef0ec; /* limestone */
+  --bg-elevated: #e2e6e1; /* deeper stone: skeletons, code, quiet surfaces */
+  --card: #ffffff;
+  --fg: #16202a; /* cave ink */
+  --fg-muted: #56646c; /* wet slate */
+  --line: #cdd3ce; /* seam */
+  --accent: #ffb224; /* headlamp */
+  --accent-fg: #16202a;
+  --selection: #ffb224;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #111111;
-  --bg-elevated: #181818;
-  --fg: #ecebe6;
-  --fg-muted: #8f8f8a;
-  --line: #2a2a28;
-  --accent: #e8ff47;
-  --accent-fg: #111111;
-  --selection: #e8ff47;
+  --bg: #141d25; /* the cave */
+  --bg-elevated: #1c2730;
+  --card: #1e2a34;
+  --fg: #e4e9e6;
+  --fg-muted: #95a3ab;
+  --line: #2b3843;
+  --accent: #ffba3a;
+  --accent-fg: #16202a;
+  --selection: #ffba3a;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
+  --color-card: var(--card);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* One family carries everything; its Code cut is only for code. */
+  --font-sans: 'Google Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Joined-up script, only for ".codes" in the wordmark. */
+  --font-script: 'Dancing Script', cursive;
 
-  --text-2xs: 0.6875rem;
+  --text-2xs: 0.75rem;
   --text-2xs--line-height: 1rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -64,7 +70,7 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.6;
     min-height: 100dvh;
     overflow-x: clip;
@@ -72,13 +78,18 @@
 
   ::selection {
     background: var(--selection);
-    color: #181818;
+    color: var(--accent-fg);
   }
 
   :focus-visible {
     outline: 2px solid var(--fg);
     outline-offset: 3px;
-    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   button,
@@ -99,7 +110,7 @@
   /* Highlighter: the same accent as ::selection, made permanent. */
   mark {
     background: var(--accent);
-    color: #181818;
+    color: var(--accent-fg);
     padding: 0.04em 0.14em;
     margin-inline: -0.04em;
     -webkit-box-decoration-break: clone;
@@ -127,7 +138,7 @@
   width: 100%;
   margin-inline: auto;
   padding-inline: 1.25rem;
-  max-width: 80rem;
+  max-width: 72rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
   }
@@ -136,11 +147,50 @@
   }
 }
 
-@utility label-caps {
-  font-size: var(--text-2xs);
-  line-height: 1rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/*
+ * Type scale: a perfect fourth (×1.333) up from the 16px body — 12 · 13 · 16 · 21 · 28 · 38 · 50 · 67.
+ * Display sizes run Google Sans at 500 with tracking that tightens as the size grows.
+ */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+}
+
+/* The home masthead: the one loud thing on the site. Its size follows the headline's length (see HomePage). */
+@utility type-hero {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+/* Page titles (h1 on index and detail pages). */
+@utility type-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+/* Section headings (h2). */
+@utility type-heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  @media (min-width: 640px) {
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Small sentence-case label for metadata and the names of fields. */
+@utility meta-label {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   font-weight: 500;
   color: var(--fg-muted);
 }
@@ -148,8 +198,8 @@
 @utility link-underline {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: var(--fg-muted);
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--fg) 35%, transparent);
   transition: text-decoration-color 200ms;
   &:hover {
     text-decoration-color: var(--accent);
@@ -168,7 +218,7 @@
   position: relative;
   overflow: hidden;
   background-color: var(--bg-elevated);
-  border-radius: 2px;
+  border-radius: 0.5rem;
   &::after {
     content: '';
     position: absolute;

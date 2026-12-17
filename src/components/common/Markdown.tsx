@@ -39,7 +39,7 @@ function CodeBlock({ children, className, ...rest }: ComponentPropsWithoutRef<'p
   return (
     <div className="group relative">
       <div className="pointer-events-none absolute right-2 top-2 z-10 flex items-center gap-2">
-        {language ? <span className="label-caps hidden sm:inline">{language}</span> : null}
+        {language ? <span className="meta-label hidden sm:inline">{language}</span> : null}
         <button
           type="button"
           onClick={copy}

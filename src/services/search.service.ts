@@ -20,7 +20,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     id: `project:${p.id}`,
     kind: 'project',
     title: p.title,
-    subtitle: `${p.year} · ${p.category}`,
+    subtitle: `${p.category}, ${p.year}`,
     href: `/work/${p.slug}`,
     keywords: [...p.techStack.map((t) => t.toLowerCase()), p.category, p.shortDescription.toLowerCase()],
   }))

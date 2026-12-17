@@ -13,7 +13,7 @@ export function LocalClock({ withDate = false, withSeconds = true, className }: 
   const now = useNow(withSeconds ? 1000 : 15_000)
   return (
     <time dateTime={now.toISOString()} className={cn('tabular', className)}>
-      {withDate ? `${formatJakartaDate(now)} · ` : null}
+      {withDate ? `${formatJakartaDate(now)}, ` : null}
       {formatJakartaTime(now, withSeconds)} WIB
     </time>
   )

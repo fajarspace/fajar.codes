@@ -17,8 +17,8 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   if (!isSupabaseConfigured) {
     return (
       <Container className="py-20">
-        <p className="label-caps">Admin</p>
-        <h1 className="mt-4 font-serif text-3xl">Supabase is not configured.</h1>
+        <p className="meta-label">Admin</p>
+        <h1 className="mt-4 font-display text-3xl">Supabase is not configured.</h1>
         <p className="mt-3 max-w-md text-sm text-fg-muted">
           The public site runs on sample content, but the admin needs a real database. Copy <code>.env.example</code> to{' '}
           <code>.env</code>, add your project URL and publishable key, then restart the dev server.
@@ -43,8 +43,8 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   if (!isAdmin) {
     return (
       <Container className="py-20">
-        <p className="label-caps">Admin</p>
-        <h1 className="mt-4 font-serif text-3xl">This account is not an admin.</h1>
+        <p className="meta-label">Admin</p>
+        <h1 className="mt-4 font-display text-3xl">This account is not an admin.</h1>
         <p className="mt-3 max-w-md text-sm text-fg-muted">
           You are signed in as <strong>{session.user.email}</strong>, but the profile role is not <code>admin</code>. Promote it in the
           Supabase SQL editor (see README) and sign in again.
