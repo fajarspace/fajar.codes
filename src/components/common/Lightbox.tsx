@@ -76,9 +76,8 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
               decoding="async"
             />
             <figcaption className="max-w-xl text-center text-sm" onClick={(event) => event.stopPropagation()}>
-              <p className="font-display text-xl">{photo.title}</p>
-              {photo.caption ? <p className="mt-1 text-bg/70">{photo.caption}</p> : null}
-              <p className="mt-2 text-sm text-bg/60">
+              {photo.caption ? <p className="text-base text-bg/80">{photo.caption}</p> : null}
+              <p className="mt-1 text-sm text-bg/60">
                 {[photo.location, photo.takenAt ? formatDate(photo.takenAt) : null].filter(Boolean).join(', ')}
               </p>
             </figcaption>

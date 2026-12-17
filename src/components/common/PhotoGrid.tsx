@@ -63,11 +63,6 @@ export function PhotoGrid({ photos, onOpen, className }: PhotoGridProps) {
                 }}
                 className="size-full object-cover"
               />
-              {photo.title ? (
-                <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/55 to-transparent px-2 pb-2 pt-8 text-xs text-white">
-                  {photo.title}
-                </span>
-              ) : null}
             </button>
           </li>
         )
