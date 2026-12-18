@@ -161,7 +161,9 @@ export function ProjectRow({ project, view, onHover }: ProjectRowProps) {
               />
             )}
           </div>
-          <p className="mt-1 truncate text-sm text-fg-muted">{workTypeLabel[project.category]}</p>
+          <p className="mt-1 line-clamp-2 text-sm leading-snug text-fg-muted">
+            {project.shortDescription.trim() || workTypeLabel[project.category]}
+          </p>
         </div>
       </article>
     </li>

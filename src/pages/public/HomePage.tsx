@@ -5,7 +5,12 @@ import { site } from "@/constants/site";
 import { facts } from "@/constants/facts";
 import { useQuery } from "@/hooks/useQuery";
 import { useSeo } from "@/hooks/useSeo";
-import { getPublicProfile, listNotes, listNowItems } from "@/services";
+import {
+  getPublicProfile,
+  listNotes,
+  listNowItems,
+  listProjects,
+} from "@/services";
 import type { NowItem, Profile } from "@/types/content";
 import { labels } from "@/utils/format";
 import { Container } from "@/components/common/Container";
@@ -19,6 +24,7 @@ import {
 import { EmptyState, ErrorState } from "@/components/common/States";
 import { SmartImage } from "@/components/common/SmartImage";
 import { NoteList } from "@/components/notes/NoteList";
+import { ProjectList } from "@/components/project/ProjectList";
 
 /**
  * The masthead is set as large as the headline allows: short ones fill the width,
@@ -43,6 +49,9 @@ function absoluteUrl(url: string): string {
 export default function HomePage() {
   const profile = useQuery("profile", getPublicProfile);
   const now = useQuery("now:active", () => listNowItems({ activeOnly: true }));
+  const featured = useQuery("projects:featured", () =>
+    listProjects({ featuredOnly: true, limit: 4 }),
+  );
   const notes = useQuery("notes:latest", () => listNotes({ limit: 6 }));
   const owner = profile.data;
 
@@ -120,6 +129,29 @@ export default function HomePage() {
           />
         )}
       </Container>
+
+      {/* Featured work: projects marked "Featured" in admin; hidden when there are none. */}
+      {featured.isLoading || (featured.data && featured.data.length > 0) ? (
+        <Container as="section" id="work" className="pb-12 sm:pb-14">
+          <SectionHeading
+            label="Featured work"
+            aside={
+              <Link to="/work" className="link-underline">
+                All work
+              </Link>
+            }
+          />
+          {featured.data && featured.data.length > 0 ? (
+            <ProjectList projects={featured.data} />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 pt-2 lg:grid-cols-2 lg:gap-5" aria-busy="true">
+              {Array.from({ length: 2 }).map((_, i) => (
+                <Skeleton key={i} className="h-[138px] rounded-[28px] sm:h-[156px]" />
+              ))}
+            </div>
+          )}
+        </Container>
+      ) : null}
 
       {/* 04 — Facts */}
       <Container as="section" id="facts" className="pb-12 sm:pb-14">
