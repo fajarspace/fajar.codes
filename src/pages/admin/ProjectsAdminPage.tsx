@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, EyeOff, ImageOff, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useQuery } from '@/hooks/useQuery'
 import { useToast } from '@/hooks/useToast'
 import { queryCache } from '@/lib/query-cache'
@@ -76,7 +76,21 @@ export default function ProjectsAdminPage() {
       ) : projects.data && projects.data.length > 0 ? (
         <ul className="divide-y divide-line border-y border-line">
           {projects.data.map((p) => (
-            <li key={p.id} className="grid gap-3 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
+            <li key={p.id} className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 py-4 sm:grid-cols-[auto_1fr_auto]">
+              <Link
+                to={`/admin/projects/${p.id}`}
+                tabIndex={-1}
+                aria-hidden
+                className="block aspect-[16/10] w-24 overflow-hidden rounded-lg bg-bg-elevated ring-1 ring-line sm:w-32"
+              >
+                {p.coverUrl ? (
+                  <img src={p.coverUrl} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top" />
+                ) : (
+                  <span className="flex size-full items-center justify-center text-fg-muted">
+                    <ImageOff className="size-4" />
+                  </span>
+                )}
+              </Link>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Link to={`/admin/projects/${p.id}`} className="font-medium hover:underline hover:underline-offset-4">
@@ -92,7 +106,7 @@ export default function ProjectsAdminPage() {
                   {p.year} · {labels.category[p.category]} · /work/{p.slug} · order {p.sortOrder}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="col-span-2 flex flex-wrap gap-1 sm:col-span-1">
                 <ButtonLink to={`/work/${p.slug}`} size="sm" variant="ghost" external>
                   <Eye className="size-3.5" /> View
                 </ButtonLink>
